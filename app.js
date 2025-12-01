@@ -3,7 +3,7 @@
 const FAMILY_MEMBERS = [
     "Ely",
     "TIti",
-    "Cutancho",
+    "Cristian",
     "Lore",
     "Liss",
     "Nico",
@@ -91,12 +91,12 @@ class SecretSantaApp {
         const emojis = ["🎅", "🎄", "⛄", "🦌", "🎁", "🔔"];
         FAMILY_MEMBERS.forEach((name, index) => {
             const button = document.createElement("button");
-            button.className = "user-btn px-8 py-6 text-white rounded-2xl font-bold text-xl shadow-2xl";
+            button.className = "user-btn px-4 sm:px-8 py-5 sm:py-6 text-white rounded-2xl font-bold text-lg sm:text-xl shadow-2xl";
             const emoji = emojis[index % emojis.length];
             button.innerHTML = `
-                <div class="flex flex-col items-center gap-2">
-                    <span class="text-4xl">${emoji}</span>
-                    <span>${name}</span>
+                <div class="flex flex-col items-center gap-1 sm:gap-2">
+                    <span class="text-3xl sm:text-4xl">${emoji}</span>
+                    <span class="text-base sm:text-xl">${name}</span>
                 </div>
             `;
             button.onclick = () => this.selectUser(this.generateId(name));
