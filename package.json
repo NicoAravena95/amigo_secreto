@@ -1,0 +1,13 @@
+{
+  "name": "amigo-secreto",
+  "version": "1.0.0",
+  "description": "Aplicación web para el amigo secreto navideño",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
