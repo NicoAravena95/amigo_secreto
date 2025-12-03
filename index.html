@@ -11,20 +11,13 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
     <!-- Configuración de Firebase -->
-    <!-- En desarrollo usa firebase-config.local.js, en producción usa firebase-config.js -->
     <script>
-        // Intentar cargar configuración local primero (desarrollo)
-        const script = document.createElement('script');
-        script.src = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            ? 'firebase-config.local.js'
-            : 'firebase-config.js';
-        script.onerror = function() {
-            // Si falla, intentar con el otro
-            const fallback = document.createElement('script');
-            fallback.src = 'firebase-config.js';
-            document.head.appendChild(fallback);
-        };
-        document.head.appendChild(script);
+        // Detectar entorno y cargar configuración correcta
+        const isLocal = window.location.hostname === 'localhost' ||
+                       window.location.hostname === '127.0.0.1' ||
+                       window.location.hostname === '';
+        const configFile = isLocal ? 'firebase-config.local.js' : 'firebase-config.js';
+        document.write('<script src="' + configFile + '"><\/script>');
     </script>
 
     <style>
