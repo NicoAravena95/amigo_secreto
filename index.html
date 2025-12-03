@@ -11,17 +11,20 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
     <!-- Configuración de Firebase -->
+    <!-- En desarrollo usa firebase-config.local.js, en producción usa firebase-config.js -->
     <script>
-        const firebaseConfig = {
-        apiKey: "AIzaSyAifDKVJz6MfFee7DvVSObyXXc7IeiQjFE",
-        authDomain: "amigo-secreto-ea0bb.firebaseapp.com",
-        databaseURL: "https://amigo-secreto-ea0bb-default-rtdb.firebaseio.com",
-        projectId: "amigo-secreto-ea0bb",
-        storageBucket: "amigo-secreto-ea0bb.firebasestorage.app",
-        messagingSenderId: "271526261676",
-        appId: "1:271526261676:web:da38ca8870519141854009"
+        // Intentar cargar configuración local primero (desarrollo)
+        const script = document.createElement('script');
+        script.src = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'firebase-config.local.js'
+            : 'firebase-config.js';
+        script.onerror = function() {
+            // Si falla, intentar con el otro
+            const fallback = document.createElement('script');
+            fallback.src = 'firebase-config.js';
+            document.head.appendChild(fallback);
         };
-        firebase.initializeApp(firebaseConfig);
+        document.head.appendChild(script);
     </script>
 
     <style>
